@@ -1,11 +1,18 @@
 # usual.page
 
-The holding page for [usual.page](https://usual.page). Two files, no build
-step, no dependencies — `index.html` is the entire site.
+The front page of [usual.page](https://usual.page): a grid of everything
+published under the domain; a key in the corner marks a site behind the login for friends, a lock
+one for admins only. Two files, no build step, no dependencies — `index.html`
+is the entire site.
+
+**Keep the list in step with the edge.** A new site in `usualguy/edge`'s
+Caddyfile, or one removed, means an edit here: a tile in `index.html` and a
+`.t-<name>` rule for its size; sites under `behind.usual.page` get the key, or the lock if Authelia lets
+only `admins` in.
 
 | File | What it is |
 |---|---|
-| `index.html` | The page. A header table, `COMING SOON/` with a blinking cursor, a footer. |
+| `index.html` | The page. A header table, the grid of sites, a footer. |
 | `CNAME` | The custom domain. GitHub Pages reads it at the published root and serves the site for that host. |
 
 ## Serving it

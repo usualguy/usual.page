@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
 <title>usual.page</title>
-<meta name="description" content="usual.page - coming soon." />
+<meta name="description" content="usual.page" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='2' font-size='26' font-family='monospace'%3E%3E%3C/text%3E%3C/svg%3E" />
 <style>
@@ -1111,41 +1111,64 @@ td.fill {
   background: var(--accent-600);
 }
 
-/* index.css's .grid splits the measure into equal columns of whole character
-   cells, sized from the number of children. The hero is two of them: the
-   heading in the first, the one line of copy in the second.
+/* The grid hangs from the header: no gap, and the header's bottom border
+   is the grid's top one. */
+.header { margin-bottom: 0; }
+.header + main { margin-top: 0; }
 
-   Both children arrive with the system's own vertical margins, which inside a
-   flex row would set the two columns at different heights. Zeroing them lets
-   .hero's single top margin do the spacing for the whole row. */
-.hero {
-  margin-top: calc(var(--line-height) * 3);
+/* The sites as a grid of cells in the header's style: one border shared
+   between neighbours, cells of different sizes, every size a whole number
+   of columns and line units. A key in the corner marks a site behind the
+   login for friends, a lock one for admins only. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: calc(var(--line-height) * 3);
+  /* index.css draws tables half a line low (position: relative), so the
+     header's bottom border sits half a line below its box. */
+  margin-top: calc(var(--line-height) / 2);
+  border-left: var(--border-thickness) solid var(--text-color);
+}
+.tiles > * { margin: 0; }
+.tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--line-height) / 2 - var(--border-thickness)) 1ch;
+  border-right: var(--border-thickness) solid var(--text-color);
+  border-bottom: var(--border-thickness) solid var(--text-color);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.tile:link, .tile:visited { color: var(--text-color); }
+.tile:hover, .tile:focus-visible { background: var(--text-color); }
+.tile:hover:link, .tile:hover:visited, .tile:focus-visible { color: var(--background-color); }
+.tile .key {
+  position: absolute;
+  top: calc(var(--line-height) / 2 - var(--border-thickness));
+  right: 1ch;
+  width: 2ch;
+  height: var(--line-height);
+}
+.t-sport { grid-column: span 2; grid-row: span 2; font-size: 1.5rem; }
+.t-radio, .t-tv, .t-fedi, .t-alpha, .t-users { grid-column: span 2; }
+.t-nsapp { grid-column: span 3; }
+.t-ns    { grid-column: span 1; }
+@media (max-width: 600px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .t-sport { grid-column: span 2; grid-row: span 1; }
+  .t-radio, .t-tv, .t-ns, .t-fedi, .t-alpha, .t-users { grid-column: span 1; }
+  .t-nsapp { grid-column: span 2; }
 }
 
-.hero > * {
-  margin: 0;
-}
-
-/* The heading's line box is two lines tall, so its text sits on the second
-   one. Dropping the copy by a line puts the two on the same line of the grid
-   instead of leaving it floating against the heading's cap height. */
-.hero > p {
-  margin-top: var(--line-height);
-}
-
-/* A terminal cursor, one character cell wide, sitting on the grid. */
-.cursor {
-  display: inline-block;
-  width: 1ch;
-  animation: cursor-blink 1.2s steps(1, end) infinite;
-}
-
-@keyframes cursor-blink {
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* index.css gives hr 1.5-line margins, which lands everything after it on a
@@ -1184,12 +1207,16 @@ footer {
 </table>
 
 <main>
-  <div class="grid hero">
-    <h1>Coming soon<span class="cursor">/</span></h1>
-    <p>Nothing here yet.</p>
-  </div>
-
-  <hr />
+  <nav class="tiles" aria-label="Sites">
+    <a class="tile t-sport" href="https://sport.usual.page/"><span>Sport</span></a>
+    <a class="tile t-radio" href="https://radio.behind.usual.page/"><span>Radio</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
+    <a class="tile t-tv" href="https://tv.behind.usual.page/"><span>TV</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
+    <a class="tile t-nsapp" href="https://ns-app.usual.page/"><span>Reisplanner</span></a>
+    <a class="tile t-ns" href="https://ns.behind.usual.page/"><span>NS</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 7V4.8a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7.2" y="10" width="1.6" height="2.4" fill="currentColor"/></svg><span class="sr-only"> (admins only)</span></a>
+    <a class="tile t-fedi" href="https://fedi.behind.usual.page/"><span>Fedi</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 7V4.8a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7.2" y="10" width="1.6" height="2.4" fill="currentColor"/></svg><span class="sr-only"> (admins only)</span></a>
+    <a class="tile t-alpha" href="https://alpha.behind.usual.page/"><span>Calendar</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 7V4.8a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7.2" y="10" width="1.6" height="2.4" fill="currentColor"/></svg><span class="sr-only"> (admins only)</span></a>
+    <a class="tile t-users" href="https://users.behind.usual.page/"><span>Users</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 7V4.8a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7.2" y="10" width="1.6" height="2.4" fill="currentColor"/></svg><span class="sr-only"> (admins only)</span></a>
+  </nav>
 </main>
 
 <footer>
