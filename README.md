@@ -1,12 +1,14 @@
 # usual.page
 
 The front page of [usual.page](https://usual.page): a grid of everything
-published under the domain; a key in the corner marks a site behind the login. Two files, no build step, no dependencies — `index.html`
+published under the domain; a key in the corner marks a site behind the login for friends, a lock
+one for admins only. Two files, no build step, no dependencies — `index.html`
 is the entire site.
 
 **Keep the list in step with the edge.** A new site in `usualguy/edge`'s
 Caddyfile, or one removed, means an edit here: a tile in `index.html` and a
-`.t-<name>` rule for its size; sites under `behind.usual.page` get the key.
+`.t-<name>` rule for its size; sites under `behind.usual.page` get the key, or the lock if Authelia lets
+only `admins` in.
 
 | File | What it is |
 |---|---|
