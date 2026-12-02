@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
 <title>usual.page</title>
-<meta name="description" content="usual.page - coming soon." />
+<meta name="description" content="usual.page - what runs here: workouts, a train planner, and friends-only radio and TV." />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='2' font-size='26' font-family='monospace'%3E%3E%3C/text%3E%3C/svg%3E" />
 <style>
@@ -1133,6 +1133,51 @@ td.fill {
   margin-top: var(--line-height);
 }
 
+/* The list of sites: the address and its access on one line, what it is
+   on the next. A list rather than a table, so a phone gets the same two
+   lines instead of a table scrolling sideways. */
+.sites {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sites li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2ch;
+  row-gap: 0;
+  margin-top: var(--line-height);
+  padding: 0;
+}
+.sites li::before, .sites li::marker { content: none; }
+.sites li > * { margin-top: 0; }
+.sites .access { margin-left: auto; white-space: nowrap; }
+.sites .what { flex-basis: 100%; color: var(--text-color-alt); }
+
+/* The key: one character cell wide, drawn in the text colour, so "needs a
+   login" never rests on colour alone -- the word is next to it. */
+.key {
+  display: inline-block;
+  width: 1.4ch;
+  height: 1em;
+  margin-right: 1ch;
+  vertical-align: -0.15em;
+}
+
+.note {
+  margin-top: var(--line-height);
+  color: var(--text-color-alt);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* A terminal cursor, one character cell wide, sitting on the grid. */
 .cursor {
   display: inline-block;
@@ -1185,9 +1230,27 @@ footer {
 
 <main>
   <div class="grid hero">
-    <h1>Coming soon<span class="cursor">/</span></h1>
-    <p>Nothing here yet.</p>
+    <h1>What&#8217;s here<span class="cursor">/</span></h1>
+    <p>Everything running on usual.page. <svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only">Key: </span>needs a login.</p>
   </div>
+
+  <h2>Open</h2>
+  <ul class="sites">
+    <li><a href="https://sport.usual.page/">sport.usual.page</a><span class="access">open</span><span class="what">Home workouts with a timer</span></li>
+    <li><a href="https://ns-app.usual.page/">ns-app.usual.page</a><span class="access">open</span><span class="what">NS train planner for a Garmin watch</span></li>
+  </ul>
+
+  <h2><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>With a login</h2>
+  <ul class="sites">
+    <li><a href="https://radio.behind.usual.page/">radio.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · friends</span><span class="what">Internet radio</span></li>
+    <li><a href="https://tv.behind.usual.page/">tv.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · friends</span><span class="what">Community TV: one stream, fed by its viewers</span></li>
+    <li><a href="https://fedi.behind.usual.page/">fedi.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · admins</span><span class="what">The bot&#8217;s dashboard, metrics and alerts</span></li>
+    <li><a href="https://ns.behind.usual.page/">ns.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · admins</span><span class="what">Traffic of the train planner</span></li>
+    <li><a href="https://alpha.behind.usual.page/">alpha.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · admins</span><span class="what">Project alpha: to-do and reading lists</span></li>
+    <li><a href="https://users.behind.usual.page/">users.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · admins</span><span class="what">Friends and their access</span></li>
+  </ul>
+
+  <p class="note">Logins go through <a href="https://auth.behind.usual.page/">auth.behind.usual.page</a>. Friends get an account from the owner.</p>
 
   <hr />
 </main>
