@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Publishes the pages to the VM, into the directory the edge serves
+# usual.page from: usualguy/edge mounts /opt/usual-page/public
+# read-only into Caddy at /srv/usual-page.
+#
+#   bin/publish
+#
+#   USUALPAGE_HOST   ssh destination           default: ubuntu@84.235.167.168
+#   USUALPAGE_SSH    the ssh command to use    default: ssh
+#                e.g. USUALPAGE_SSH="ssh -i /path/to/key -o IdentitiesOnly=yes"
+#
+# public/ is copied with --delete: the directory holds exactly what this
+# repository publishes, so anything else there is stale and goes. The site
+# is public and Cloudflare caches it for up to 5 minutes (Cache-Control
+# from the edge), so a change can take that long to show.
+#
+# Files are made readable by "other" after copying: Caddy runs as root but
+# without CAP_DAC_OVERRIDE, so it reads them as any other user would.
+# (macOS ships openrsync, which has no --chmod, hence the separate step.)
+#
+# Once, before the first publish, on the VM:
+#   sudo install -d -o ubuntu -g ubuntu -m 755 /opt/usual-page /opt/usual-page/public
+
+set -euo pipefail
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+host=${USUALPAGE_HOST:-ubuntu@84.235.167.168}
+ssh_cmd=${USUALPAGE_SSH:-ssh}
+dest=/opt/usual-page/public
+
+case ${1:-} in
+"") ;;
+-h | --help)
+	sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'
+	exit 0
+	;;
+*)
+	echo "unknown option: $1" >&2
+	exit 2
+	;;
+esac
+
+# shellcheck disable=SC2086 # USUALPAGE_SSH is a command line on purpose
+$ssh_cmd "$host" "test -d ${dest} -a -w ${dest}" || {
+	echo "${host}:${dest} is missing or not writable; see the top of this script" >&2
+	exit 1
+}
+
+echo "pages -> ${host}:${dest}/"
+rsync -rlt --delete -e "$ssh_cmd" "${root}/public/" "${host}:${dest}/"
+
+# shellcheck disable=SC2086
+$ssh_cmd "$host" "chmod -R u=rwX,go=rX ${dest}"
+echo "done"
