@@ -1111,6 +1111,11 @@ td.fill {
   background: var(--accent-600);
 }
 
+/* The grid hangs from the header: no gap, and the header's bottom border
+   is the grid's top one. */
+.header { margin-bottom: 0; }
+.header + main { margin-top: 0; }
+
 /* The sites as a grid of cells in the header's style: one border shared
    between neighbours, cells of different sizes, every size a whole number
    of columns and line units. A key in the corner marks a site behind the
@@ -1119,8 +1124,9 @@ td.fill {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   grid-auto-rows: calc(var(--line-height) * 3);
-  margin-top: calc(var(--line-height) * 2);
-  border-top: var(--border-thickness) solid var(--text-color);
+  /* index.css draws tables half a line low (position: relative), so the
+     header's bottom border sits half a line below its box. */
+  margin-top: calc(var(--line-height) / 2);
   border-left: var(--border-thickness) solid var(--text-color);
 }
 .tiles > * { margin: 0; }
@@ -1145,19 +1151,15 @@ td.fill {
   width: 2ch;
   height: var(--line-height);
 }
-.t-sport { grid-column: span 3; grid-row: span 2; font-size: 2rem; line-height: calc(var(--line-height) * 2); }
-.t-radio { grid-column: span 3; }
-.t-tv    { grid-column: span 2; }
-.t-alpha { grid-column: span 1; }
-.t-nsapp { grid-column: span 2; }
-.t-fedi  { grid-column: span 1; }
-.t-ns    { grid-column: span 2; }
-.t-users { grid-column: span 1; }
+.t-sport { grid-column: span 2; grid-row: span 2; font-size: 1.5rem; }
+.t-radio, .t-tv, .t-fedi, .t-alpha, .t-users { grid-column: span 2; }
+.t-nsapp { grid-column: span 3; }
+.t-ns    { grid-column: span 1; }
 @media (max-width: 600px) {
   .tiles { grid-template-columns: repeat(2, 1fr); }
-  .t-sport { grid-column: span 2; grid-row: span 2; }
-  .t-radio, .t-tv, .t-alpha, .t-nsapp, .t-fedi, .t-ns { grid-column: span 1; }
-  .t-users { grid-column: span 2; }
+  .t-sport { grid-column: span 2; grid-row: span 1; }
+  .t-radio, .t-tv, .t-ns, .t-fedi, .t-alpha, .t-users { grid-column: span 1; }
+  .t-nsapp { grid-column: span 2; }
 }
 
 .sr-only {
@@ -1209,10 +1211,10 @@ footer {
     <a class="tile t-sport" href="https://sport.usual.page/"><span>Sport</span></a>
     <a class="tile t-radio" href="https://radio.behind.usual.page/"><span>Radio</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
     <a class="tile t-tv" href="https://tv.behind.usual.page/"><span>TV</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
-    <a class="tile t-alpha" href="https://alpha.behind.usual.page/"><span>Alpha</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
-    <a class="tile t-nsapp" href="https://ns-app.usual.page/"><span>NS app</span></a>
+    <a class="tile t-nsapp" href="https://ns-app.usual.page/"><span>Reisplanner</span></a>
+    <a class="tile t-ns" href="https://ns.behind.usual.page/"><span>NS</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
     <a class="tile t-fedi" href="https://fedi.behind.usual.page/"><span>Fedi</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
-    <a class="tile t-ns" href="https://ns.behind.usual.page/"><span>NS stats</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
+    <a class="tile t-alpha" href="https://alpha.behind.usual.page/"><span>Alpha</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
     <a class="tile t-users" href="https://users.behind.usual.page/"><span>Users</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
   </nav>
 </main>
