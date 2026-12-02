@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
 <title>usual.page</title>
-<meta name="description" content="usual.page - what runs here: workouts, a train planner, and friends-only radio and TV." />
+<meta name="description" content="usual.page" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' x='2' font-size='26' font-family='monospace'%3E%3E%3C/text%3E%3C/svg%3E" />
 <style>
@@ -1111,62 +1111,53 @@ td.fill {
   background: var(--accent-600);
 }
 
-/* index.css's .grid splits the measure into equal columns of whole character
-   cells, sized from the number of children. The hero is two of them: the
-   heading in the first, the one line of copy in the second.
-
-   Both children arrive with the system's own vertical margins, which inside a
-   flex row would set the two columns at different heights. Zeroing them lets
-   .hero's single top margin do the spacing for the whole row. */
-.hero {
-  margin-top: calc(var(--line-height) * 3);
+/* The sites as a grid of cells in the header's style: one border shared
+   between neighbours, cells of different sizes, every size a whole number
+   of columns and line units. A key in the corner marks a site behind the
+   login. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: calc(var(--line-height) * 3);
+  margin-top: calc(var(--line-height) * 2);
+  border-top: var(--border-thickness) solid var(--text-color);
+  border-left: var(--border-thickness) solid var(--text-color);
 }
-
-.hero > * {
-  margin: 0;
-}
-
-/* The heading's line box is two lines tall, so its text sits on the second
-   one. Dropping the copy by a line puts the two on the same line of the grid
-   instead of leaving it floating against the heading's cap height. */
-.hero > p {
-  margin-top: var(--line-height);
-}
-
-/* The list of sites: the address and its access on one line, what it is
-   on the next. A list rather than a table, so a phone gets the same two
-   lines instead of a table scrolling sideways. */
-.sites {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.sites li {
+.tiles > * { margin: 0; }
+.tile {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  column-gap: 2ch;
-  row-gap: 0;
-  margin-top: var(--line-height);
-  padding: 0;
+  align-items: flex-end;
+  padding: calc(var(--line-height) / 2 - var(--border-thickness)) 1ch;
+  border-right: var(--border-thickness) solid var(--text-color);
+  border-bottom: var(--border-thickness) solid var(--text-color);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  text-decoration: none;
 }
-.sites li::before, .sites li::marker { content: none; }
-.sites li > * { margin-top: 0; }
-.sites .access { margin-left: auto; white-space: nowrap; }
-.sites .what { flex-basis: 100%; color: var(--text-color-alt); }
-
-/* The key: one character cell wide, drawn in the text colour, so "needs a
-   login" never rests on colour alone -- the word is next to it. */
-.key {
-  display: inline-block;
-  width: 1.4ch;
-  height: 1em;
-  margin-right: 1ch;
-  vertical-align: -0.15em;
+.tile:link, .tile:visited { color: var(--text-color); }
+.tile:hover, .tile:focus-visible { background: var(--text-color); }
+.tile:hover:link, .tile:hover:visited, .tile:focus-visible { color: var(--background-color); }
+.tile .key {
+  position: absolute;
+  top: calc(var(--line-height) / 2 - var(--border-thickness));
+  right: 1ch;
+  width: 2ch;
+  height: var(--line-height);
 }
-
-.note {
-  margin-top: var(--line-height);
-  color: var(--text-color-alt);
+.t-sport { grid-column: span 3; grid-row: span 2; font-size: 2rem; line-height: calc(var(--line-height) * 2); }
+.t-radio { grid-column: span 3; }
+.t-tv    { grid-column: span 2; }
+.t-alpha { grid-column: span 1; }
+.t-nsapp { grid-column: span 2; }
+.t-fedi  { grid-column: span 1; }
+.t-ns    { grid-column: span 2; }
+.t-users { grid-column: span 1; }
+@media (max-width: 600px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .t-sport { grid-column: span 2; grid-row: span 2; }
+  .t-radio, .t-tv, .t-alpha, .t-nsapp, .t-fedi, .t-ns { grid-column: span 1; }
+  .t-users { grid-column: span 2; }
 }
 
 .sr-only {
@@ -1176,21 +1167,6 @@ td.fill {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-/* A terminal cursor, one character cell wide, sitting on the grid. */
-.cursor {
-  display: inline-block;
-  width: 1ch;
-  animation: cursor-blink 1.2s steps(1, end) infinite;
-}
-
-@keyframes cursor-blink {
-  50% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor { animation: none; }
 }
 
 /* index.css gives hr 1.5-line margins, which lands everything after it on a
@@ -1229,30 +1205,16 @@ footer {
 </table>
 
 <main>
-  <div class="grid hero">
-    <h1>What&#8217;s here<span class="cursor">/</span></h1>
-    <p>Everything running on usual.page. <svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only">Key: </span>needs a login.</p>
-  </div>
-
-  <h2>Open</h2>
-  <ul class="sites">
-    <li><a href="https://sport.usual.page/">sport.usual.page</a><span class="access">open</span><span class="what">Home workouts with a timer</span></li>
-    <li><a href="https://ns-app.usual.page/">ns-app.usual.page</a><span class="access">open</span><span class="what">NS train planner for a Garmin watch</span></li>
-  </ul>
-
-  <h2><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>With a login</h2>
-  <ul class="sites">
-    <li><a href="https://radio.behind.usual.page/">radio.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · friends</span><span class="what">Internet radio</span></li>
-    <li><a href="https://tv.behind.usual.page/">tv.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · friends</span><span class="what">Community TV: one stream, fed by its viewers</span></li>
-    <li><a href="https://fedi.behind.usual.page/">fedi.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · admins</span><span class="what">The bot&#8217;s dashboard, metrics and alerts</span></li>
-    <li><a href="https://ns.behind.usual.page/">ns.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · admins</span><span class="what">Traffic of the train planner</span></li>
-    <li><a href="https://alpha.behind.usual.page/">alpha.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · admins</span><span class="what">Project alpha: to-do and reading lists</span></li>
-    <li><a href="https://users.behind.usual.page/">users.behind.usual.page</a><span class="access"><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>login · admins</span><span class="what">Friends and their access</span></li>
-  </ul>
-
-  <p class="note">Logins go through <a href="https://auth.behind.usual.page/">auth.behind.usual.page</a>. Friends get an account from the owner.</p>
-
-  <hr />
+  <nav class="tiles" aria-label="Sites">
+    <a class="tile t-sport" href="https://sport.usual.page/"><span>Sport</span></a>
+    <a class="tile t-radio" href="https://radio.behind.usual.page/"><span>Radio</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
+    <a class="tile t-tv" href="https://tv.behind.usual.page/"><span>TV</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
+    <a class="tile t-alpha" href="https://alpha.behind.usual.page/"><span>Alpha</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
+    <a class="tile t-nsapp" href="https://ns-app.usual.page/"><span>NS app</span></a>
+    <a class="tile t-fedi" href="https://fedi.behind.usual.page/"><span>Fedi</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
+    <a class="tile t-ns" href="https://ns.behind.usual.page/"><span>NS stats</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
+    <a class="tile t-users" href="https://users.behind.usual.page/"><span>Users</span><svg class="key" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8H15M12.5 8v3M14.6 8v2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr-only"> (login)</span></a>
+  </nav>
 </main>
 
 <footer>
