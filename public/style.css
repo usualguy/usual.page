@@ -1117,6 +1117,9 @@ td.fill {
      header's bottom border sits half a line below its box. */
   margin-top: calc(var(--line-height) / 2);
   border-left: var(--border-thickness) solid var(--text-color);
+  /* The same width as the header table (index.css rounds a table down to
+     whole characters), so the right edges meet whatever the window size. */
+  width: calc(round(down, 100%, 1ch));
 }
 .tiles > * { margin: 0; }
 .tile {
